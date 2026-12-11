@@ -25,6 +25,6 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+-AI must follow the project instructions and approved specifications.
+-AI must ask before making assumptions or changing unclear requirements.
+-AI must write clean, simple, and readable code.
