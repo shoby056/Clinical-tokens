@@ -78,6 +78,7 @@ function render() {
 
     const number = document.createElement("td");
     number.textContent = token.token;
+    number.className = "token-number";
 
     const name = document.createElement("td");
     name.textContent = token.name;
@@ -86,8 +87,10 @@ function render() {
     phone.textContent = token.phone;
 
     const status = document.createElement("td");
-    status.textContent = token.status;
-    status.className = "status-" + token.status;
+    const badge = document.createElement("span");
+    badge.textContent = token.status;
+    badge.className = "badge status-" + token.status;
+    status.appendChild(badge);
 
     row.append(number, name, phone, status);
     tokenList.appendChild(row);
