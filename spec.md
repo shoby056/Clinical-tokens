@@ -30,6 +30,9 @@ queue is fair and patients stop crowding the desk and arguing about their turn.
   { ok: false, error: "Nobody is waiting." }
 - R7: The data is still there after refreshing the page. There is no manual
   clear-all button and no automatic new-day reset; records last for the current day.
+- R8: Token numbers are unique and are never reused, even after a token is
+  cancelled. The next number only goes up, so gaps are allowed but no number
+  appears twice.
 
 ## Edge cases
 - Empty name (or only spaces): refuse with "Please enter a name."
@@ -48,6 +51,8 @@ queue is fair and patients stop crowding the desk and arguing about their turn.
 - First visit or empty saved data: start fresh, the first token is 1.
 - Saved data is missing, corrupted or the wrong shape: ignore it and start fresh
   instead of crashing.
+- Saved data contains the same token number twice: ignore it and start fresh
+  (R8).
 - localStorage is blocked or full: the page keeps working for the session, but
   saving may fail; the page must not crash.
 - Two tabs open at once are not synced; the last save wins.
@@ -68,3 +73,4 @@ queue is fair and patients stop crowding the desk and arguing about their turn.
 
 ## Change log
 - Version 1: first version
+- Version 2: added R8 (token numbers are unique and never reused).

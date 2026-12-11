@@ -2,7 +2,16 @@
 
 function createClinic({ limit, tokens } = {}) {
   const dailyLimit = typeof limit === "number" && limit > 0 ? limit : 20;
-  const list = Array.isArray(tokens) ? tokens.filter(isSavedToken).map(copyToken) : [];
+  const list = [];
+  if (Array.isArray(tokens)) {
+    for (const t of tokens) {
+      if (!isSavedToken(t)) continue;
+      const alreadyUsed = list.some((saved) => saved.token === t.token);
+      if (!alreadyUsed) {
+        list.push(copyToken(t));
+      }
+    }
+  }
   let nextNumber = list.reduce((max, t) => Math.max(max, t.token), 0) + 1;
 
   function trimText(value) {

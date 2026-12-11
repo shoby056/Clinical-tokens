@@ -119,6 +119,7 @@ function loadSaved() {
     if (!data || typeof data !== "object" || !Array.isArray(data.tokens)) return null;
     if (!isValidLimit(data.limit)) return null;
     if (!data.tokens.every(isValidToken)) return null;
+    if (new Set(data.tokens.map((t) => t.token)).size !== data.tokens.length) return null;
 
     return { limit: data.limit, tokens: data.tokens };
   } catch (error) {

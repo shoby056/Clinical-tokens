@@ -29,4 +29,28 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) Token numbers are unique", () => {
+  const c = clinic(3);
+  const numbers = c.getTokens().map(t => t.token);
+  equal(new Set(numbers).size, numbers.length, "Unique token numbers");
+});
+test("T10 (R8) A cancelled token number is never reused", () => {
+  const c = clinic(3);
+  accepted(c.cancel(2));
+  const r = c.book(p(4));
+  accepted(r);
+  equal(r.token, 4, "Next token after cancelling 2");
+  equal(statusOf(c, 2), "cancelled", "Cancelled token stays cancelled");
+  const numbers = c.getTokens().map(t => t.token);
+  equal(new Set(numbers).size, numbers.length, "Unique token numbers");
+});
+test("T11 (R8) Repeated saved token numbers are ignored", () => {
+  const c = createClinic({ tokens: [
+    { token: 1, name: "A", phone: "0300-1", status: "waiting" },
+    { token: 1, name: "B", phone: "0300-2", status: "waiting" }
+  ] });
+  equal(c.getTokens().length, 1, "Number of tokens");
+  const r = c.book(p(3));
+  accepted(r);
+  equal(r.token, 2, "Next token after duplicate");
+});
